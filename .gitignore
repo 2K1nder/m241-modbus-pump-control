@@ -1,0 +1,12 @@
+*.opt
+*.bak
+*.asv
+*.autosave
+*.tmp
+*.log
+.env
+.DS_Store
+~$*
+slprj/
+results/
+new_capture.*
