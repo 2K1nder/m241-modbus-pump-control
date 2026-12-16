@@ -1,0 +1,64 @@
+﻿No;P&ID tag;Variable name;Address;Data type;Comment
+1;LSL01;bLSL01_LevelOk;%IX0.0;BOOL;LSL01: TRUE = level in reservoir T01 sufficient (discrete sensor)
+2;HS01;bHS01_Start;%IX0.1;BOOL;HS01: Start push button on test bench (NO)
+3;HS02;bHS02_Stop;%IX0.2;BOOL;HS02: Stop push button on test bench (NO)
+4;HS03;bHS03_Reset;%IX0.3;BOOL;HS03: Fault reset push button on test bench (NO)
+5;XS01;bXS01_EStopOk;%IX0.4;BOOL;XS01: E-stop chain healthy (safety relay auxiliary contact)
+6;PT01;iPT01_Raw;%IW0;INT;PT01: raw value, 4-20 mA scaled 0..10000 (check address in I/O Mapping)
+7;XL01;bXL01_P01Run;%QX0.0;BOOL;"XL01: indicator lamp ""pump P01 running"""
+8;XL02;bXL02_Fault;%QX0.1;BOOL;"XL02: indicator lamp ""fault latched"""
+9;XL03;bXL03_Ready;%QX0.2;BOOL;"XL03: indicator lamp ""system READY"""
+10;HMI;bHMI_Start;%MX0.0;BOOL;HMI Start request (momentary, consumed by PLC)
+11;HMI;bHMI_Stop;%MX0.1;BOOL;HMI Stop request (momentary, consumed by PLC)
+12;HMI;bHMI_Reset;%MX0.2;BOOL;HMI fault acknowledge (momentary, consumed by PLC)
+13;HMI;bHMI_AutoSel;%MX0.3;BOOL;HMI mode request: TRUE = AUTO, FALSE = MANU
+14;—;bSimDrive;%MX0.4;BOOL;TRUE = ATV630 simulated in PLC (no drive on bench)
+15;—;bSimPressure;%MX0.5;BOOL;TRUE = PT01 simulated (home test), FALSE = real sensor
+16;—;bSimSensorBreak;%MX0.6;BOOL;test switch: force PT01 signal to 2 mA (TC09)
+17;—;bUseEStop;%MX0.7;BOOL;TRUE = E-stop input XS01 is wired and monitored
+18;—;bInitDone;%MX1.0;BOOL;S0 complete: initialization qualified (TC01)
+19;—;bPermOk;%MX1.1;BOOL;all run permissions healthy
+20;—;bReady;%MX1.2;BOOL;READY: stopped, permissions OK for 0.2 s, no fault
+21;—;bP01_RunCmd;%MX1.3;BOOL;run latch = run demand to ATV630
+22;—;bP01_Running;%MX1.4;BOOL;drive feedback: running (operation enabled)
+23;—;bP01_Stopped;%MX1.5;BOOL;stopped state confirmed (S9)
+24;—;bAutoMode;%MX1.6;BOOL;active mode AUTO
+25;—;bManuMode;%MX1.7;BOOL;active mode MANU
+26;—;bStartEdge;%MX2.0;BOOL;fresh Start (rising edge, one MAST cycle)
+27;—;bStopReq;%MX2.1;BOOL;Stop request from bench or HMI
+28;—;bCommOk;%MX2.2;BOOL;drive data fresh (< 1 s)
+29;—;bDriveReady;%MX2.3;BOOL;drive healthy and reachable
+30;PT01;bPT01_Valid;%MX2.4;BOOL;PT01 signal inside 3.6..21 mA
+31;—;bLevelOkF;%MX2.5;BOOL;LSL01 after 0.1 s filter
+32;—;bModeRejected;%MX2.6;BOOL;message: mode change rejected while running (TC02)
+33;—;bFreqRejected;%MX2.7;BOOL;message: manual frequency outside 20-50 Hz rejected (TC02)
+34;—;bEStopActive;%MX3.0;BOOL;TC05: emergency stop actuated
+35;PT01;bPT01_SignalFault;%MX3.1;BOOL;TC09: PT01 signal invalid
+36;—;bP01_BuildTimeout;%MX3.2;BOOL;TC10: pressure not qualified within 8 s
+37;LAL01;bLAL01_LowLevel;%MX3.3;BOOL;TC11: low level in T01
+38;VFD01;bVFD01_CommFault;%MX3.4;BOOL;TC13: Modbus TCP communication loss
+39;PAH01;bPAH01_HighPress;%MX3.5;BOOL;TC14: high pressure trip 4.5 bar
+40;VFD01;bVFD01_DriveFault;%MX3.6;BOOL;ATV630 fault (ETA bit 3)
+41;—;bFaultLatched;%MX3.7;BOOL;summary: any latched fault
+42;VFD01;bVFD01_FaultBit;%MX4.0;BOOL;ATV630 ETA bit 3 (live, not latched)
+43;—;iState;%MW10;INT;HMI state: 0 INIT, 1 READY, 2..9 AUTO S2..S9, 10 STOPPED not ready, 20 MANU RUN, 99 FAULT
+44;—;iAutoStep;%MW11;INT;active step of AUTO SFC (0..9)
+45;VFD01;wVFD01_CMD;%MW12;WORD;ATV630 CMD (logic address 8501): control word
+46;VFD01;iVFD01_LFR;%MW13;INT;ATV630 LFR (8502): frequency reference, 0.1 Hz
+47;VFD01;wVFD01_ETA;%MW14;WORD;ATV630 ETA (3201): status word
+48;VFD01;iVFD01_RFR;%MW15;INT;ATV630 RFR (3202): motor frequency, 0.1 Hz
+49;VFD01;iVFD01_LCR;%MW16;INT;ATV630 LCR (3204): motor current, 0.1 A
+50;VFD01;awVFD01_Rd;%MW20;ARRAY[0..3] OF WORD;READ_VAR buffer: 3201..3204
+51;VFD01;awVFD01_Wr;%MW24;ARRAY[0..1] OF WORD;WRITE_VAR buffer: 8501..8502
+52;PT01;rPT01_mA;%MD20;REAL;PT01 loop current, mA
+53;PT01;rPT01_Pressure;%MD21;REAL;PT01 discharge pressure PV, bar (0..10 bar)
+54;PIC01;rPIC01_SP;%MD22;REAL;PIC01 pressure set point, bar (1.0..3.0)
+55;HMI;rHMI_FreqReq;%MD23;REAL;operator manual frequency request, Hz
+56;—;rP01_FreqMan;%MD24;REAL;last accepted manual frequency, Hz
+57;—;rP01_FreqRef;%MD25;REAL;frequency reference sent to ATV630, Hz
+58;—;rP01_FreqAct;%MD26;REAL;actual motor frequency, Hz
+59;—;rP01_Current;%MD27;REAL;motor current, A
+60;PIC01;rPIC01_Out;%MD28;REAL;PI regulator output, Hz
+61;PIC01;rPIC01_Kp;%MD29;REAL;PI gain, Hz/bar
+62;PIC01;rPIC01_Ti;%MD30;REAL;PI integral time, s
+63;—;rSimLoad;%MD31;REAL;simulated valve V01 load (1.0 nominal, 1.5 = closed -> high pressure)

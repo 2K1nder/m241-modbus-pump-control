@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="Machine Expert Logic Builder" productVersion="V20.2.8.0" creationDateTime="2026-12-03T14:51:41.0048082" />
+  <contentHeader name="Untitled1" version="0.0.0.0" modificationDateTime="2026-11-28T14:59:47.2892018" author="KBTU Team">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation>
+          <property name="Author" type="string">KBTU Team</property>
+          <property name="Company" type="string" />
+          <property name="Description" type="string" />
+          <property name="Project" type="string">Untitled1</property>
+          <property name="Title" type="string">Untitled1</property>
+          <property name="Version" type="version">0.0.0.0</property>
+        </ProjectInformation>
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous />
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/customobject" handleUnknown="implementation">
+      <Object Name="OPCUASymbolConfiguration" ObjectId="07c48d72-b6b5-4859-8d44-66bfe566cc45">
+        <Data SelectedVariables="MANU.bMAN_GE20|MANU.bMAN_LE50|MANU.bMAN_FreqOk|AUTO.rInt|AUTO.rErr|CONTROL.bFirstScan|CONTROL.bExchange|CONTROL.bCausesClear|CONTROL.iGoodReads|SIM_PLANT.rDt|SIM_PLANT.rFsim|SIM_PLANT.rPsim|SIM_PLANT.rPtarget|GVL.iPT01_Raw (%IW0)|GVL.iState (%MW10)|GVL.iAutoStep (%MW11)|GVL.wVFD01_CMD (%MW12)|GVL.iVFD01_LFR (%MW13)|GVL.wVFD01_ETA (%MW14)|GVL.iVFD01_RFR (%MW15)|GVL.iVFD01_LCR (%MW16)|GVL.awVFD01_Rd (%MW20)|GVL.awVFD01_Wr (%MW24)|GVL.rPT01_mA (%MD20)|GVL.rPT01_Pressure (%MD21)|GVL.rPIC01_SP (%MD22)|GVL.rHMI_FreqReq (%MD23)|GVL.rP01_FreqMan (%MD24)|GVL.rP01_FreqRef (%MD25)|GVL.rP01_FreqAct (%MD26)|GVL.rP01_Current (%MD27)|GVL.rPIC01_Out (%MD28)|GVL.rPIC01_Kp (%MD29)|GVL.rPIC01_Ti (%MD30)|GVL.rSimLoad (%MD31)|IoConfig_Globals_Mapping.iwDI_IW0 (%IW0)|IoConfig_Globals_Mapping.ibDI_IB1 (%IB2)|IoConfig_Globals_Mapping.qwDQ_QW0 (%QW0)|IoConfig_Globals_Mapping.qbDQ_QB1 (%QB2)" SelectedVariablesWithAccessRights="MANU.bMAN_GE20:8|MANU.bMAN_LE50:8|MANU.bMAN_FreqOk:8|AUTO.rInt:8|AUTO.rErr:8|CONTROL.bFirstScan:8|CONTROL.bExchange:8|CONTROL.bCausesClear:8|CONTROL.iGoodReads:8|SIM_PLANT.rDt:8|SIM_PLANT.rFsim:8|SIM_PLANT.rPsim:8|SIM_PLANT.rPtarget:8|GVL.iPT01_Raw (%IW0):2|GVL.iState (%MW10):8|GVL.iAutoStep (%MW11):8|GVL.wVFD01_CMD (%MW12):8|GVL.iVFD01_LFR (%MW13):8|GVL.wVFD01_ETA (%MW14):8|GVL.iVFD01_RFR (%MW15):8|GVL.iVFD01_LCR (%MW16):8|GVL.awVFD01_Rd (%MW20):8|GVL.awVFD01_Wr (%MW24):8|GVL.rPT01_mA (%MD20):8|GVL.rPT01_Pressure (%MD21):8|GVL.rPIC01_SP (%MD22):8|GVL.rHMI_FreqReq (%MD23):8|GVL.rP01_FreqMan (%MD24):8|GVL.rP01_FreqRef (%MD25):8|GVL.rP01_FreqAct (%MD26):8|GVL.rP01_Current (%MD27):8|GVL.rPIC01_Out (%MD28):8|GVL.rPIC01_Kp (%MD29):8|GVL.rPIC01_Ti (%MD30):8|GVL.rSimLoad (%MD31):8|IoConfig_Globals_Mapping.iwDI_IW0 (%IW0):2|IoConfig_Globals_Mapping.ibDI_IB1 (%IB2):2|IoConfig_Globals_Mapping.qwDQ_QW0 (%QW0):8|IoConfig_Globals_Mapping.qbDQ_QB1 (%QB2):8" Name="Configuration" />
+        <TypeGuid>{54fe9644-1b3c-4386-ae33-e37a105a31f4}</TypeGuid>
+        <FactoryTypeGuid>{868f98be-7bfd-4f33-96e6-dfb2dfd695aa}</FactoryTypeGuid>
+      </Object>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="OPCUASymbolConfiguration" ObjectId="07c48d72-b6b5-4859-8d44-66bfe566cc45" />
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

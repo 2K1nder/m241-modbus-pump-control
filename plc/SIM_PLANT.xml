@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="Machine Expert Logic Builder" productVersion="V20.2.8.0" creationDateTime="2026-12-03T14:50:47.4036653" />
+  <contentHeader name="Untitled1" version="0.0.0.0" modificationDateTime="2026-11-28T14:59:47.2892018" author="KBTU Team">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation>
+          <property name="Author" type="string">KBTU Team</property>
+          <property name="Company" type="string" />
+          <property name="Description" type="string" />
+          <property name="Project" type="string">Untitled1</property>
+          <property name="Title" type="string">Untitled1</property>
+          <property name="Version" type="version">0.0.0.0</property>
+        </ProjectInformation>
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="SIM_PLANT" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="rDt">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="0.02" />
+              </initialValue>
+            </variable>
+            <variable name="rFsim">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rPsim">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rPtarget">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">IF bSimDrive THEN
+    IF bP01_RunCmd THEN
+        IF rFsim &lt; rP01_FreqRef THEN
+            rFsim := MIN(rFsim + 10.0 * rDt, rP01_FreqRef);    
+        ELSE
+            rFsim := MAX(rFsim - 16.7 * rDt, rP01_FreqRef);    
+        END_IF
+    ELSE
+        rFsim := MAX(rFsim - 16.7 * rDt, 0.0);                
+    END_IF
+    rP01_FreqAct    := rFsim;
+    bP01_Running    := bP01_RunCmd OR (rFsim &gt; 0.5);
+    rP01_Current    := SEL(rFsim &gt; 0.5, 0.0, 0.4 + 1.4 * rFsim / 50.0);  
+    bVFD01_FaultBit := FALSE;
+    IF bP01_Running THEN
+        wVFD01_ETA := 16#0027;      
+    ELSE
+        wVFD01_ETA := 16#0021;     
+    END_IF
+    iVFD01_RFR := REAL_TO_INT(rFsim * 10.0);
+    iVFD01_LCR := REAL_TO_INT(rP01_Current * 10.0);
+END_IF
+
+IF bSimPressure THEN
+    rPtarget := 2.0 * (rP01_FreqAct / 40.0) * (rP01_FreqAct / 40.0) * rSimLoad;  
+    rPsim    := rPsim + (rPtarget - rPsim) * rDt / 2.0;                           
+    rPT01_mA := 4.0 + 16.0 * rPsim / 10.0;                                        
+END_IF</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>4260235a-9915-4aea-b13c-260e2765eead</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="SIM_PLANT" ObjectId="4260235a-9915-4aea-b13c-260e2765eead" />
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

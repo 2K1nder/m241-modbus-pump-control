@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="Machine Expert Logic Builder" productVersion="V20.2.8.0" creationDateTime="2026-12-03T14:50:54.3479947" />
+  <contentHeader name="Untitled1" version="0.0.0.0" modificationDateTime="2026-11-28T14:59:47.2892018" author="KBTU Team">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation>
+          <property name="Author" type="string">KBTU Team</property>
+          <property name="Company" type="string" />
+          <property name="Description" type="string" />
+          <property name="Project" type="string">Untitled1</property>
+          <property name="Title" type="string">Untitled1</property>
+          <property name="Version" type="version">0.0.0.0</property>
+        </ProjectInformation>
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="STOP" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="tonStopConf">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">
+IF bStopReq OR bFaultLatched OR NOT bPermOk THEN
+    bP01_RunCmd := FALSE;
+END_IF
+
+tonStopConf(IN := NOT bP01_RunCmd AND NOT bP01_Running AND (rP01_FreqAct &lt; 0.5),
+            PT := T#120MS);
+bP01_Stopped := tonStopConf.Q;
+
+bHMI_Start := FALSE;
+bHMI_Stop  := FALSE;
+bHMI_Reset := FALSE;</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>7cbbd4ab-532a-45ca-91cc-4c29951b0d9a</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="STOP" ObjectId="7cbbd4ab-532a-45ca-91cc-4c29951b0d9a" />
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

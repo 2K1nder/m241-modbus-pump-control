@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="Machine Expert Logic Builder" productVersion="V20.2.8.0" creationDateTime="2026-12-03T14:51:15.5397632" />
+  <contentHeader name="Untitled1" version="0.0.0.0" modificationDateTime="2026-11-28T14:59:47.2892018" author="KBTU Team">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation>
+          <property name="Author" type="string">KBTU Team</property>
+          <property name="Company" type="string" />
+          <property name="Description" type="string" />
+          <property name="Project" type="string">Untitled1</property>
+          <property name="Title" type="string">Untitled1</property>
+          <property name="Version" type="version">0.0.0.0</property>
+        </ProjectInformation>
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="ALARM" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="tonLSL01">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="tonPT01Bad">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="tonBuild">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">tonLSL01(IN := NOT bLSL01_LevelOk, PT := T#100MS);
+bLevelOkF := NOT tonLSL01.Q;
+IF tonLSL01.Q THEN
+    bLAL01_LowLevel := TRUE;
+END_IF
+
+tonPT01Bad(IN := (rPT01_mA &lt; 3.6) OR (rPT01_mA &gt; 21.0), PT := T#100MS);
+bPT01_Valid := NOT tonPT01Bad.Q;
+IF tonPT01Bad.Q THEN
+    bPT01_SignalFault := TRUE;
+END_IF
+
+IF bPT01_Valid AND (rPT01_Pressure &gt;= 4.5) THEN
+    bPAH01_HighPress := TRUE;
+END_IF
+
+tonBuild(IN := bP01_RunCmd AND bAutoMode AND (iAutoStep &gt;= 2) AND (iAutoStep &lt;= 5),
+         PT := T#8S);
+IF tonBuild.Q THEN
+    bP01_BuildTimeout := TRUE;
+END_IF
+
+IF bInitDone AND NOT bCommOk THEN
+    bVFD01_CommFault := TRUE;
+END_IF
+
+IF bVFD01_FaultBit THEN
+    bVFD01_DriveFault := TRUE;
+END_IF
+
+IF bUseEStop AND NOT bXS01_EStopOk THEN
+    bEStopActive := TRUE;
+END_IF
+
+bFaultLatched := bEStopActive OR bPT01_SignalFault OR bP01_BuildTimeout
+                 OR bLAL01_LowLevel OR bVFD01_CommFault OR bPAH01_HighPress
+                 OR bVFD01_DriveFault;
+IF bFaultLatched THEN
+    bP01_RunCmd := FALSE;
+END_IF</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>3474b8ed-2007-4228-ade4-1c361c62aa04</ObjectId>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="ALARM" ObjectId="3474b8ed-2007-4228-ade4-1c361c62aa04" />
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>

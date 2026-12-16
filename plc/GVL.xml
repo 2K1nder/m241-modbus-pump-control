@@ -1,0 +1,590 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="Machine Expert Logic Builder" productVersion="V20.2.8.0" creationDateTime="2026-12-03T14:51:24.9957259" />
+  <contentHeader name="Untitled1" version="0.0.0.0" modificationDateTime="2026-11-28T14:59:47.2892018" author="KBTU Team">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation>
+          <property name="Author" type="string">KBTU Team</property>
+          <property name="Company" type="string" />
+          <property name="Description" type="string" />
+          <property name="Project" type="string">Untitled1</property>
+          <property name="Title" type="string">Untitled1</property>
+          <property name="Version" type="version">0.0.0.0</property>
+        </ProjectInformation>
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous />
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+  <addData>
+    <data name="http://www.3s-software.com/plcopenxml/globalvars" handleUnknown="implementation">
+      <globalVars name="GVL">
+        <variable name="bLSL01_LevelOk" address="%IX0.0">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> LSL01: TRUE = level in reservoir T01 sufficient (discrete sensor)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bHS01_Start" address="%IX0.1">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> HS01: Start push button on test bench (NO)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bHS02_Stop" address="%IX0.2">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> HS02: Stop push button on test bench (NO)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bHS03_Reset" address="%IX0.3">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> HS03: Fault reset push button on test bench (NO)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bXS01_EStopOk" address="%IX0.4">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> XS01: E-stop chain healthy (safety relay auxiliary contact)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="iPT01_Raw" address="%IW0">
+          <type>
+            <INT />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> PT01: raw value, 4-20 mA scaled 0..10000 (check address in I/O Mapping)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bXL01_P01Run" address="%QX0.4">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> XL01: indicator lamp "pump P01 running"</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bXL02_Fault" address="%QX0.5">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> XL02: indicator lamp "fault latched"</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bXL03_Ready" address="%QX0.6">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> XL03: indicator lamp "system READY"</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bHMI_Start" address="%MX0.0">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> HMI Start request (momentary, consumed by PLC)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bHMI_Stop" address="%MX0.1">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> HMI Stop request (momentary, consumed by PLC)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bHMI_Reset" address="%MX0.2">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> HMI fault acknowledge (momentary, consumed by PLC)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bHMI_AutoSel" address="%MX0.3">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> HMI mode request: TRUE = AUTO, FALSE = MANU</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bSimDrive" address="%MX0.4">
+          <type>
+            <BOOL />
+          </type>
+          <initialValue>
+            <simpleValue value="TRUE" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE = ATV630 simulated in PLC (no drive on bench)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bSimPressure" address="%MX0.5">
+          <type>
+            <BOOL />
+          </type>
+          <initialValue>
+            <simpleValue value="TRUE" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE = PT01 simulated (home test), FALSE = real sensor</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bSimSensorBreak" address="%MX0.6">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> test switch: force PT01 signal to 2 mA (TC09)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bUseEStop" address="%MX0.7">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> TRUE = E-stop input XS01 is wired and monitored</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bInitDone" address="%MX1.0">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> S0 complete: initialization qualified (TC01)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bPermOk" address="%MX1.1">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> all run permissions healthy</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bReady" address="%MX1.2">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> READY: stopped, permissions OK for 0.2 s, no fault</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bP01_RunCmd" address="%MX1.3">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> run latch = run demand to ATV630</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bP01_Running" address="%MX1.4">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> drive feedback: running (operation enabled)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bP01_Stopped" address="%MX1.5">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> stopped state confirmed (S9)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bAutoMode" address="%MX1.6">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> active mode AUTO</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bManuMode" address="%MX1.7">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> active mode MANU</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bStartEdge" address="%MX2.0">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> fresh Start (rising edge, one MAST cycle)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bStopReq" address="%MX2.1">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> Stop request from bench or HMI</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bCommOk" address="%MX2.2">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> drive data fresh (&lt; 1 s)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bDriveReady" address="%MX2.3">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> drive healthy and reachable</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bPT01_Valid" address="%MX2.4">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> PT01 signal inside 3.6..21 mA</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bLevelOkF" address="%MX2.5">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> LSL01 after 0.1 s filter</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bModeRejected" address="%MX2.6">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> message: mode change rejected while running (TC02)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bFreqRejected" address="%MX2.7">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> message: manual frequency outside 20-50 Hz rejected (TC02)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bEStopActive" address="%MX3.0">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> TC05: emergency stop actuated</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bPT01_SignalFault" address="%MX3.1">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> TC09: PT01 signal invalid</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bP01_BuildTimeout" address="%MX3.2">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> TC10: pressure not qualified within 8 s</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bLAL01_LowLevel" address="%MX3.3">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> TC11: low level in T01</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bVFD01_CommFault" address="%MX3.4">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> TC13: Modbus TCP communication loss</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bPAH01_HighPress" address="%MX3.5">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> TC14: high pressure trip 4.5 bar</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bVFD01_DriveFault" address="%MX3.6">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> ATV630 fault (ETA bit 3)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bFaultLatched" address="%MX3.7">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> summary: any latched fault</xhtml>
+          </documentation>
+        </variable>
+        <variable name="bVFD01_FaultBit" address="%MX4.0">
+          <type>
+            <BOOL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> ATV630 ETA bit 3 (live, not latched)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="iState" address="%MW10">
+          <type>
+            <INT />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> HMI state: 0 INIT, 1 READY, 2..9 AUTO S2..S9, 10 STOPPED not ready, 20 MANU RUN, 99 FAULT</xhtml>
+          </documentation>
+        </variable>
+        <variable name="iAutoStep" address="%MW11">
+          <type>
+            <INT />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> active step of AUTO SFC (0..9)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="wVFD01_CMD" address="%MW12">
+          <type>
+            <WORD />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> ATV630 CMD (logic address 8501): control word</xhtml>
+          </documentation>
+        </variable>
+        <variable name="iVFD01_LFR" address="%MW13">
+          <type>
+            <INT />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> ATV630 LFR (8502): frequency reference, 0.1 Hz</xhtml>
+          </documentation>
+        </variable>
+        <variable name="wVFD01_ETA" address="%MW14">
+          <type>
+            <WORD />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> ATV630 ETA (3201): status word</xhtml>
+          </documentation>
+        </variable>
+        <variable name="iVFD01_RFR" address="%MW15">
+          <type>
+            <INT />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> ATV630 RFR (3202): motor frequency, 0.1 Hz</xhtml>
+          </documentation>
+        </variable>
+        <variable name="iVFD01_LCR" address="%MW16">
+          <type>
+            <INT />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> ATV630 LCR (3204): motor current, 0.1 A</xhtml>
+          </documentation>
+        </variable>
+        <variable name="awVFD01_Rd" address="%MW20">
+          <type>
+            <array>
+              <dimension lower="0" upper="3" />
+              <baseType>
+                <WORD />
+              </baseType>
+            </array>
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> READ_VAR buffer: 3201..3204</xhtml>
+          </documentation>
+        </variable>
+        <variable name="awVFD01_Wr" address="%MW24">
+          <type>
+            <array>
+              <dimension lower="0" upper="1" />
+              <baseType>
+                <WORD />
+              </baseType>
+            </array>
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> WRITE_VAR buffer: 8501..8502</xhtml>
+          </documentation>
+        </variable>
+        <variable name="rPT01_mA" address="%MD20">
+          <type>
+            <REAL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> PT01 loop current, mA</xhtml>
+          </documentation>
+        </variable>
+        <variable name="rPT01_Pressure" address="%MD21">
+          <type>
+            <REAL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> PT01 discharge pressure PV, bar (0..10 bar)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="rPIC01_SP" address="%MD22">
+          <type>
+            <REAL />
+          </type>
+          <initialValue>
+            <simpleValue value="2.0" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> PIC01 pressure set point, bar (1.0..3.0)</xhtml>
+          </documentation>
+        </variable>
+        <variable name="rHMI_FreqReq" address="%MD23">
+          <type>
+            <REAL />
+          </type>
+          <initialValue>
+            <simpleValue value="35.0" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> operator manual frequency request, Hz</xhtml>
+          </documentation>
+        </variable>
+        <variable name="rP01_FreqMan" address="%MD24">
+          <type>
+            <REAL />
+          </type>
+          <initialValue>
+            <simpleValue value="35.0" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> last accepted manual frequency, Hz</xhtml>
+          </documentation>
+        </variable>
+        <variable name="rP01_FreqRef" address="%MD25">
+          <type>
+            <REAL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> frequency reference sent to ATV630, Hz</xhtml>
+          </documentation>
+        </variable>
+        <variable name="rP01_FreqAct" address="%MD26">
+          <type>
+            <REAL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> actual motor frequency, Hz</xhtml>
+          </documentation>
+        </variable>
+        <variable name="rP01_Current" address="%MD27">
+          <type>
+            <REAL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> motor current, A</xhtml>
+          </documentation>
+        </variable>
+        <variable name="rPIC01_Out" address="%MD28">
+          <type>
+            <REAL />
+          </type>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> PI regulator output, Hz</xhtml>
+          </documentation>
+        </variable>
+        <variable name="rPIC01_Kp" address="%MD29">
+          <type>
+            <REAL />
+          </type>
+          <initialValue>
+            <simpleValue value="8.0" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> PI gain, Hz/bar</xhtml>
+          </documentation>
+        </variable>
+        <variable name="rPIC01_Ti" address="%MD30">
+          <type>
+            <REAL />
+          </type>
+          <initialValue>
+            <simpleValue value="2.0" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> PI integral time, s</xhtml>
+          </documentation>
+        </variable>
+        <variable name="rSimLoad" address="%MD31">
+          <type>
+            <REAL />
+          </type>
+          <initialValue>
+            <simpleValue value="1.0" />
+          </initialValue>
+          <documentation>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml"> simulated valve V01 load (1.0 nominal, 1.5 = closed -&gt; high pressure)</xhtml>
+          </documentation>
+        </variable>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/objectid" handleUnknown="discard">
+            <ObjectId>fe102a5c-2401-4fb4-a652-3c302c7c12c9</ObjectId>
+          </data>
+        </addData>
+      </globalVars>
+    </data>
+    <data name="http://www.3s-software.com/plcopenxml/projectstructure" handleUnknown="discard">
+      <ProjectStructure>
+        <Object Name="GVL" ObjectId="fe102a5c-2401-4fb4-a652-3c302c7c12c9" />
+      </ProjectStructure>
+    </data>
+  </addData>
+</project>
